@@ -1,69 +1,67 @@
-# React + TypeScript + Vite
+# OLinsure Voice Agent – Client-Side Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
+The OLinsure Voice Agent Dashboard is a client-side web application built to manage insurance leads and monitor AI-driven voice agent calls. The dashboard enables users to upload and validate leads, view historical call logs, inspect call transcripts, and listen to call recordings — all through a clean, responsive React-based interface.
 
-Currently, two official plugins are available:
+This phase of the project focuses **only on the frontend**. Data is fetched from mock REST endpoints and no backend integration is included yet.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## Core Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Lead Upload Module
+- Upload leads using **CSV or Excel** files
+- Manual lead entry support
+- CSV/Excel parsing using **PapaParse** and **xlsx**
+- Upload progress indicator
+- Field-level validation with error messages
+- Downloadable CSV template for lead uploads
+- Parsed leads displayed in a sortable and paginated table
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Call Logs Viewer
+- View historical call logs in a searchable table
+- Displayed fields include:
+  - Lead Name
+  - Phone Number
+  - Call Time
+  - Call Duration
+  - Call Status
+- Click a row to open a detail drawer or modal with:
+  - Scrollable transcript viewer
+  - Audio player for call recording playback
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### UI / UX
+- Single Page Application using **React Router**
+- Fully responsive layout
+- Dark and light mode support
+- Modern, clean UI suitable for operational dashboards
+- Accessible components and mobile-friendly design
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Tech Stack
+- **React** (Functional Components)
+- **TypeScript**
+- **Vite** (Project scaffolding)
+- **Material UI (MUI v6)** or **Tailwind CSS**
+- **React Router**
+- **PapaParse / xlsx** for file parsing
+- **MUI DataGrid / React Table** for tabular views
+- **HTML5 Audio / react-h5-audio-player**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher recommended)
+- npm
+
+### Installation and Running the application
+```bash
+npm install
+
+npm run dev
