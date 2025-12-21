@@ -60,8 +60,11 @@ This phase of the project focuses **only on the frontend**. Data is fetched from
 - Node.js (v18 or higher recommended)
 - npm
 
-### Installation and Running the application
+### Installation 
 ```bash
 npm install
-
+```
+###Running the application
+```bash
 npm run dev
+```
